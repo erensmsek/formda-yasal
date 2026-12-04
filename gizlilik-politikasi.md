@@ -8,7 +8,7 @@ eyebrow: Yasal · Gizlilik
 
 # Gizlilik Politikası ve KVKK Aydınlatma Metni
 
-<p class="meta">Yürürlük tarihi: <strong>24 Kasım 2026</strong> · Sürüm 1.1</p>
+<p class="meta">Yürürlük tarihi: <strong>4 Aralık 2026</strong> · Sürüm 1.2</p>
 
 FormDa ("uygulama"), beslenmeni ve antrenmanlarını takip etmeni sağlayan bir
 mobil uygulamadır. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu
@@ -109,12 +109,13 @@ sağlayıcılarla, yalnız gereken kadar paylaşırız:
 | Google Firebase Analytics | Kimliğe bağlanmayan kullanım analitiği | ABD ve diğer ülkeler |
 | Sentry | Hata kaydı | ABD |
 | Apple, Google | "Apple ile giriş" / "Google ile giriş" | ABD |
+| Resend | Hesap e-postaları (kayıt onayı, şifre sıfırlama); yalnız e-posta adresin | İrlanda (AB) |
 
 Yasal zorunluluk olursa yetkili kamu kurumlarıyla da paylaşabiliriz.
 
 ## 6. Yurt dışına aktarım
 
-Yukarıdaki sağlayıcıların sunucuları Türkiye dışındadır (Almanya/AB, ABD). KVKK
+Yukarıdaki sağlayıcıların sunucuları Türkiye dışındadır (Almanya ve İrlanda/AB, ABD). KVKK
 m.9/6-a uyarınca bu aktarımı **açık rızana** dayanarak yaparız; rızanı ilk
 kurulumdaki onay adımında verirsin ve istediğin an geri alabilirsin (bkz. §4).
 
