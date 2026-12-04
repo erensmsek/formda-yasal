@@ -1,0 +1,76 @@
+---
+layout: default
+title: "E-posta onayı"
+description: "FormDa hesabının e-posta adresi onaylandı."
+permalink: /onay/
+---
+{%- comment -%}
+  E-posta onay bağlantısının karşılama sayfası (yayın sonrası, 1.0.1).
+
+  Akış: e-postadaki "Adresimi doğrula" → Supabase adresi onaylar → buraya
+  ?code=… (başarılı) ya da ?error=…/#error=… (süresi dolmuş, kullanılmış)
+  ile yönlendirir.
+  - Telefonda: aynı parametrelerle formda://login-callback'e geçer;
+    supabase_flutter kodu oturuma çevirir (PKCE doğrulayıcısı cihazda).
+  - Bilgisayarda: uygulama yok; "onaylandı, telefondan giriş yap" der.
+    Onay Supabase'de zaten yapılmıştır, kodun burada bir işe yaramaz.
+  Kod hiçbir yere gönderilmez ya da saklanmaz.
+
+  Eski derlemeler (1.0.0) doğrudan formda://login-callback kullanır; o
+  adres Supabase izin listesinde KALMALI.
+{%- endcomment -%}
+<section class="hero" id="onay" aria-live="polite">
+  <p class="eyebrow">Hesap</p>
+
+  <div data-state="ok" hidden>
+    <h1><strong>Adresin onaylandı.</strong></h1>
+    <p class="lead" data-device="mobile" hidden>{{ site.title }} açılıyor. Açılmazsa aşağıdaki düğmeye dokun.</p>
+    <p class="lead" data-device="desktop" hidden>Telefonunda {{ site.title }}'yı aç ve e-posta adresin ile şifrenle giriş yap. Bu pencereyi kapatabilirsin.</p>
+  </div>
+
+  <div data-state="error" hidden>
+    <h1><strong>Bağlantı artık geçerli değil.</strong></h1>
+    <p class="lead">Süresi dolmuş ya da daha önce kullanılmış olabilir. Adresini zaten onayladıysan {{ site.title }}'da doğrudan giriş yapabilirsin. Onaylamadıysan uygulamadaki giriş ekranından yeni bir onay e-postası iste.</p>
+  </div>
+
+  <div data-state="empty">
+    <h1><strong>E-posta onayı</strong></h1>
+    <p class="lead">Bu sayfa, {{ site.title }} kayıt e-postasındaki bağlantıyla açılır. Adresini onaylamak için e-postadaki düğmeye dokun.</p>
+  </div>
+
+  <p data-device="mobile" hidden style="margin-top:28px">
+    <a class="card" id="uygulamayi-ac" href="formda://login-callback" style="display:inline-block;padding:14px 22px;font-weight:600">{{ site.title }}'yı aç →</a>
+  </p>
+</section>
+
+<script>
+  (function () {
+    var query = new URLSearchParams(location.search);
+    var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var hasError = query.has('error') || hash.has('error') ||
+      query.has('error_code') || hash.has('error_code');
+    var hasCode = query.has('code') || hash.has('access_token');
+    var state = hasError ? 'error' : (hasCode ? 'ok' : 'empty');
+
+    // iPadOS kendini Mac gibi tanıtır; dokunmatik ekranla ayırt edilir.
+    var ua = navigator.userAgent;
+    var isMobile = /Android|iPhone|iPad|iPod/i.test(ua) ||
+      (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+    var root = document.getElementById('onay');
+    root.querySelectorAll('[data-state]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-state') !== state;
+    });
+
+    if (state !== 'ok') return;
+
+    root.querySelectorAll('[data-device]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-device') !== (isMobile ? 'mobile' : 'desktop');
+    });
+
+    if (!isMobile) return;
+    var target = 'formda://login-callback' + location.search + location.hash;
+    document.getElementById('uygulamayi-ac').href = target;
+    location.replace(target);
+  })();
+</script>
